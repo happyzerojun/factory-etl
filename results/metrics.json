@@ -1,0 +1,54 @@
+{
+  "conditions": {
+    "data": "시뮬레이션 데이터(가상 설비 6대, 1분 간격)",
+    "seed": 42,
+    "rows_total": 60315,
+    "train_rows": 34456,
+    "test_rows": 25859,
+    "split_ts": "2026-11-05 00:00:00",
+    "test_positive_rows": 387,
+    "test_positive_ratio": 0.015,
+    "test_events": 14,
+    "if_threshold_quantile": 0.99,
+    "features": [
+      "temp_c",
+      "vibration_mm_s",
+      "current_a",
+      "is_run",
+      "temp_mean10",
+      "temp_std10",
+      "vib_max10",
+      "cur_mean10",
+      "temp_diff5"
+    ],
+    "python": "3.13.18",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0"
+  },
+  "rule_alarm_all_codes": {
+    "precision": 0.8475,
+    "recall": 0.1292,
+    "f1": 0.2242,
+    "event_recall": 0.3571
+  },
+  "rule_alarm_threshold_only": {
+    "precision": 1.0,
+    "recall": 0.1292,
+    "f1": 0.2288,
+    "event_recall": 0.3571
+  },
+  "isolation_forest": {
+    "precision": 0.6685,
+    "recall": 0.3075,
+    "f1": 0.4212,
+    "pr_auc": 0.4004,
+    "event_recall": 1.0
+  },
+  "lightgbm": {
+    "precision": 0.6159,
+    "recall": 0.6796,
+    "f1": 0.6462,
+    "pr_auc": 0.7044,
+    "event_recall": 1.0
+  }
+}

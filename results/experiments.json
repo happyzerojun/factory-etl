@@ -1,0 +1,88 @@
+{
+  "env": {
+    "python": "3.13.18",
+    "sqlite": "3.53.1"
+  },
+  "exp1_same_batch_twice": {
+    "first": {
+      "source": "2026-11-01.csv",
+      "status": "LOADED",
+      "rows": 8657,
+      "inserted": 8615,
+      "duplicated": 17,
+      "rejected": 25
+    },
+    "second": {
+      "source": "2026-11-01.csv",
+      "status": "SKIPPED",
+      "rows": 8657,
+      "inserted": 0,
+      "duplicated": 0,
+      "rejected": 0
+    },
+    "rows_after": 8615
+  },
+  "exp1b_overlapping_file": {
+    "result": {
+      "source": "overlap.csv",
+      "status": "LOADED",
+      "rows": 2000,
+      "inserted": 0,
+      "duplicated": 1994,
+      "rejected": 6
+    },
+    "rows_after": 8615
+  },
+  "exp2_forced_failure": {
+    "raised": true,
+    "after_failure": {
+      "sensor_reading": 0,
+      "ingest_batch": 0,
+      "rejected_row": 0,
+      "ingest_error": 1
+    },
+    "recovery": {
+      "source": "2026-11-01.csv",
+      "status": "LOADED",
+      "rows": 8657,
+      "inserted": 8615,
+      "duplicated": 17,
+      "rejected": 25
+    },
+    "rows_after_recovery": 8615,
+    "same_as_exp1_first_run": true
+  },
+  "exp3_concurrent_4proc": {
+    "statuses": [
+      "LOADED",
+      "SKIPPED",
+      "SKIPPED",
+      "SKIPPED"
+    ],
+    "seconds": [
+      0.063,
+      0.08,
+      0.061,
+      0.052
+    ],
+    "rows_after": 8615,
+    "expected": 8615
+  },
+  "exp4_index_and_growth": {
+    "rows": 259200,
+    "ingest_seconds": 2.1,
+    "rows_per_second": 123429,
+    "with_idx_reading_ts": {
+      "day_all_equipment_ms": 5.84,
+      "plan_day": "SEARCH sensor_reading USING INDEX idx_reading_ts (ts>? AND ts<?) | USE TEMP B-TREE FOR GROUP BY",
+      "one_equipment_ms": 0.08,
+      "plan_eq": "SEARCH sensor_reading USING PRIMARY KEY (equipment_id=? AND ts>? AND ts<?)"
+    },
+    "without_idx_reading_ts": {
+      "day_all_equipment_ms": 21.27,
+      "plan_day": "SCAN sensor_reading",
+      "one_equipment_ms": 0.08,
+      "plan_eq": "SEARCH sensor_reading USING PRIMARY KEY (equipment_id=? AND ts>? AND ts<?)"
+    }
+  }
+}
