@@ -21,3 +21,20 @@ def test_detect_and_report_smoke(conn, raw, tmp_path):
     typ = conn.execute("SELECT DISTINCT typeof(is_anomaly) FROM anomaly_score").fetchall()
     assert typ == [("integer",)]
     assert conn.execute("SELECT SUM(is_anomaly) FROM anomaly_score").fetchone()[0] > 0
+
+
+def test_dashboard_shows_metrics_unchanged(tmp_path):
+    import json
+    from factory_etl import dashboard
+    m = tmp_path / "m.json"
+    m.write_text(json.dumps({
+        "conditions": {"test_rows": 10, "test_events": 2, "seed": 1, "split_ts": "x", "train_rows": 5,
+                       "python": "3", "sklearn": "1", "lightgbm": "4"},
+        **{k: {"precision": 0.123, "recall": 0.456, "f1": 0.789, "pr_auc": 0.5, "event_recall": 0.25}
+           for k in ("rule_alarm_threshold_only", "isolation_forest", "lightgbm")}}))
+    c = tmp_path / "d.csv"
+    c.write_text("day,equipment_id,rows,run_pct,temp_avg,temp_max,vib_max,cur_avg,alarm_rows,anomaly_incidents\n"
+                 "2026-11-01,EQ-01,10,90.0,60,70,1,12,3,1\n")
+    out = dashboard.build(c, m, tmp_path / "o.html")
+    t = out.read_text(encoding="utf-8")
+    assert "0.123" in t and "0.789" in t and "시뮬레이션 데이터 기반 개인 프로젝트" in t

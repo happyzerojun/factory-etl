@@ -44,9 +44,16 @@ features.py ──> detect.py ──> anomaly_score ──> report.py ──> re
 ```bash
 pip install -r requirements.txt     # Python 3.13에서 확인, SQLite는 표준 라이브러리
 python -m factory_etl.cli all       # 생성 → 적재 → 탐지 → 리포트 (약 10초)
-python -m pytest -q                 # 테스트 7개
+python -m pytest -q                 # 테스트 8개
+python -m factory_etl.cli dashboard # reports/dashboard.html 생성(CSV·metrics.json 값을 그대로 표시)
 python -m experiments.run_experiments   # 망가뜨리기 실험, results/experiments.json
 ```
+
+## 대시보드
+
+![대시보드](docs/img/dashboard.png)
+
+`reports/dashboard.html`은 의존성 없는 단일 파일이며 값을 계산하지 않고 CSV와 `metrics.json`을 그대로 표시한다. 화면의 데이터도 시뮬레이션이다.
 
 ## 측정 조건
 
