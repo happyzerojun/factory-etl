@@ -1,4 +1,5 @@
 <div align="center">
+  <img width="160" height="160" alt="설비 공장 캐릭터" src="images/logo.png" />
   <h1>설비 데이터 자동수집·분석 미니 프로젝트</h1>
   <p><strong>가상 설비 로그를 수집·적재하고 이상을 찾아 일/설비별 리포트를 만드는 Python 파이프라인입니다.</strong></p>
   <p>2026.11.26 · macOS · Python 3.13 · 시뮬레이션 데이터 · 외부 API 미사용</p>
@@ -11,6 +12,12 @@
 - **문제**: 설비 로그를 사람이 모아 엑셀로 보면 파일을 다시 받을 때마다 중복이 생기고, 컨트롤러 고정 임계값 알람은 약한 이상을 놓친다.
 - **해결**: Python 수집기가 CSV 배치를 검증해 SQLite에 멱등 적재하고(파일 해시 + `(equipment_id, ts)` 기본키, 배치 단위 트랜잭션), Isolation Forest와 LightGBM으로 이상을 찾고, 일/설비별 리포트를 자동 생성한다.
 - **결과**(시드 42, 평가 3일 25,859행, 이상 14건): 고정 임계값 알람은 이상 구간 14건 중 5건(35.7%)만 잡았고, Isolation Forest는 14건 전부(100%)를 잡았다. 행 단위 F1은 알람 0.229, Isolation Forest 0.421, LightGBM 0.646. 같은 배치를 4개 프로세스로 동시에 적재해도 8,615행으로 중복이 없었다.
+
+## 결과 그래프
+
+<img alt="이상 탐지 방식별 결과" src="images/chart-detection.png" />
+
+`results/metrics.json`의 값을 그대로 그렸습니다.
 
 ## Tech Stacks
 
