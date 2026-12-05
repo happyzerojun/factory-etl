@@ -22,6 +22,12 @@
 
 ## ✨ 화면
 
+**▶ 내레이션 시연 영상 (41초, 목소리·배경음 포함)** 이미지를 누르면 영상이 열려요.
+
+[<img src="docs/demo/narrated-poster.jpg" width="640" alt="factory-etl 내레이션 시연 영상 (클릭하면 재생)"/>](docs/demo/narrated.mp4)
+
+**GIF**
+
 <img alt="파이프라인 실행 데모" src="docs/demo/demo.gif" width="760" />
 
 수집·적재·탐지·리포트 전체 실행 → 같은 배치 재적재(파일 해시로 `SKIPPED`, 멱등) → `pytest` 8개 통과 → 생성된 대시보드 순서입니다. 터미널 출력은 실제 실행 결과이고 데이터는 가상입니다. [MP4](docs/demo/demo.mp4)
