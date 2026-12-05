@@ -1,0 +1,6 @@
+{"title":"factory-etl · 가상 설비 로그 수집 → 적재 → 이상 탐지 → 리포트 (Python)",
+"steps":[
+{"note":"생성 → 적재 → 탐지 → 리포트를 한 번에 (시드 42, 가상 설비 6대 × 7일)","cmd":"cd /home/user/factory-etl && rm -rf data && /tmp/fe-venv/bin/python -m factory_etl.cli all 2>&1 | grep -v dashboard","show":"python -m factory_etl.cli all"},
+{"note":"같은 배치를 다시 적재하면? 파일 해시로 건너뜀 (멱등)","cmd":"cd /home/user/factory-etl && /tmp/fe-venv/bin/python -m factory_etl.cli ingest 2>&1 | head -3","show":"python -m factory_etl.cli ingest"},
+{"note":"테스트","cmd":"cd /home/user/factory-etl && /tmp/fe-venv/bin/python -m pytest -q 2>&1 | tail -2","show":"python -m pytest -q"}
+]}
