@@ -3,6 +3,7 @@
   <h1>설비 데이터 자동수집·분석 미니 프로젝트</h1>
   <p><strong>가상 설비 로그를 수집·적재하고 이상을 찾아 일/설비별 리포트를 만드는 Python 파이프라인입니다.</strong></p>
   <p>2026.11.26 · macOS · Python 3.13 · 시뮬레이션 데이터 · 외부 API 미사용</p>
+  <p><a href="https://github.com/happyzerojun/factory-etl/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/happyzerojun/factory-etl/actions/workflows/ci.yml/badge.svg" /></a> <img alt="tests" src="https://img.shields.io/badge/tests-8_passed-brightgreen" /></p>
 </div>
 
 > **시뮬레이션 데이터 기반 개인 프로젝트입니다.** 데이터는 난수로 만든 가상 설비 로그이고, 실제 반도체 장비나 SECS/GEM 같은 장비 통신을 다루지 않았습니다. 아래 점수는 이 시뮬레이터에서 나온 값이며 실제 설비 성능을 뜻하지 않습니다.
@@ -18,6 +19,20 @@
 <img alt="이상 탐지 방식별 결과" src="images/chart-detection.png" />
 
 `results/metrics.json`의 값을 그대로 그렸습니다.
+
+## ✨ 화면
+
+**▶ 내레이션 시연 영상 (41초, 목소리·배경음 포함)**
+
+https://github.com/user-attachments/assets/caa8fc15-4617-4b66-9324-ffe1211703d9
+
+<sub>재생이 안 되면 [영상 파일](docs/demo/narrated.mp4)을 열어 주세요.</sub>
+
+**GIF**
+
+<img alt="파이프라인 실행 데모" src="docs/demo/demo.gif" width="760" />
+
+수집·적재·탐지·리포트 전체 실행 → 같은 배치 재적재(파일 해시로 `SKIPPED`, 멱등) → `pytest` 8개 통과 → 생성된 대시보드 순서입니다. 터미널 출력은 실제 실행 결과이고 데이터는 가상입니다. [MP4](docs/demo/demo.mp4)
 
 ## Tech Stacks
 
